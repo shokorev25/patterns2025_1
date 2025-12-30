@@ -1,0 +1,158 @@
+swagger: '2.0'
+info:
+  description: Набор сервисов для работы с системой учета /ООО Ромашка/
+  version: "1.0.0"
+  title: RestAPI
+consumes:
+  - application/json
+  - application/xml
+  - application/text
+produces:
+  - application/json  
+  - application/xml
+  - application/text  
+basePath: "/api"   
+
+tags:
+  - name: Entities
+    description: Методы для работы с доменными моделями
+    description: Справочники  
+
+  - name: Common
+    description: Общие методы
+    description: Справочники    
+
+paths:
+# Получить сущность (GET)
+  /reference/{id}:
+    get:
+      tags:
+        - References
+      summary: Получить по коду элемент справочника
+      operationId: main.get_reference
+      produces:
+        - application/json
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          description: Уникальный идентификатор записи
+      responses:
+        200:
+          description: OK
+          schema:
+            type: object
+        500:
+          description: Ошибка на сервере  
+        404:
+          description: Запись не найдена     
+        default:
+          description: Неизвестная ошибка    
+      
+# CRUD операции
+  /reference:
+    put:
+      tags:
+        - References
+      summary: Создать сущность
+      operationId: main.put_reference
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          type: object
+          properties:
+            type:
+              type: string
+              description: Тип добавляемого объекта
+            properties:
+              type: object
+              additionalProperties: true
+              description: Свойства объекта
+      responses:
+        200:
+          description: OK
+        500:
+          description: Ошибка на сервере    
+        404:
+          description: Запись не найдена     
+        default:
+          description: Неизвестная ошибка    
+    delete:
+      tags:
+        - References
+      summary: Удалить сущность
+      operationId: main.delete_reference
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: object
+            properties:
+              type:
+                type: string
+                description: Тип удаляемого объекта
+              properties:
+                type: object
+                additionalProperties: true
+                description: Параметры для идентификации объекта
+      responses:
+        200:
+          description: Объект успешно удалён
+          schema:
+            type: object
+            example:
+              status: SUCCESS
+        404:
+          description: Запись не найдена
+        500:
+          description: Внутренняя ошибка сервера
+        default:
+          description: Произошла неизвестная ошибка
+    patch:
+      tags:
+        - References
+      summary: Изменить свойства сущности
+      operationId: main.patch_reference
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: object
+            properties:
+              type:
+                type: string
+                description: Тип изменяемого объекта
+              properties:
+                type: object
+                additionalProperties: true
+                description: Новые значения свойств объекта
+      responses:
+        200:
+          description: Объект успешно обновлён
+          schema:
+            type: object
+            example:
+              status: SUCCESS
+        404:
+          description: Запись не найдена
+        500:
+          description: Внутренняя ошибка сервера
+        default:
+          description: Произошла неизвестная ошибка
